@@ -2,8 +2,9 @@
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  color: #172033;
-  background: #f3f6fb;
+  color: #e6edf7;
+  background: #0b1120;
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -15,6 +16,8 @@
 body {
   margin: 0;
   min-width: 320px;
+  min-height: 100vh;
+  background: #0b1120;
 }
 
 button,
@@ -30,8 +33,9 @@ button {
 
 .site-header {
   padding: 3rem max(1.25rem, calc((100vw - 72rem) / 2));
-  color: white;
-  background: #172033;
+  color: #f8fafc;
+  background: #111a2e;
+  border-bottom: 1px solid #263451;
 }
 
 .site-header h1 {
@@ -44,6 +48,7 @@ button {
 }
 
 .eyebrow {
+  color: #93c5fd;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -91,10 +96,10 @@ button {
 .ticket-card,
 .ticket-form {
   padding: 1.25rem;
-  border: 1px solid #d9dfeb;
+  border: 1px solid #293752;
   border-radius: 0.75rem;
-  background: white;
-  box-shadow: 0 0.4rem 1.2rem rgb(23 32 51 / 0.06);
+  background: #151f33;
+  box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.24);
 }
 
 .ticket-card h3 {
@@ -102,7 +107,7 @@ button {
 }
 
 .ticket-card__footer {
-  color: #5c667a;
+  color: #aab6ca;
   font-size: 0.875rem;
 }
 
@@ -124,32 +129,50 @@ select,
 textarea {
   width: 100%;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #aeb8ca;
+  border: 1px solid #465672;
   border-radius: 0.4rem;
-  background: white;
+  color: #f1f5f9;
+  background: #0e1728;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #647695;
 }
 
 button {
   padding: 0.65rem 1rem;
   border: 0;
   border-radius: 0.4rem;
-  color: white;
-  background: #3157d5;
+  color: #ffffff;
+  background: #3b66e4;
   font-weight: 700;
+  transition: background-color 150ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: #5078ea;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #9cb0ff;
+  outline: 3px solid #7da2ff;
   outline-offset: 2px;
 }
 
 [role="alert"] {
   padding: 0.75rem;
-  border-left: 0.25rem solid #a60024;
-  background: #fff0f3;
+  border-left: 0.25rem solid #fb7185;
+  color: #fecdd3;
+  background: #3b1421;
 }
 
 @media (max-width: 800px) {
