@@ -33,8 +33,8 @@ class TicketCreate(TicketBase):
 
 
 class TicketUpdate(SQLModel):
-    title: str | None = None
-    description: str | None = None
+    title: str | None = Field(min_length=3, max_length=120)
+    description: str | None = Field(default=None, min_length=10, max_length=2000)
     priority: TicketPriority | None = None
     status: TicketStatus | None = None
 

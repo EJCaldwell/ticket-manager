@@ -51,5 +51,12 @@ def add_ticket(ticket_create: TicketCreate, session: SessionDependency) -> Ticke
 
 
 @router.patch("/{ticket_id}", response_model=TicketPublic)
-def update_ticket(ticket_id: int, ticket_update: TicketUpdate, session: SessionDependency) -> TicketPublic:
-    return db_update_ticket(session, ticket_id, ticket_update)
+def update_ticket(
+    ticket_id: int, ticket_update: TicketUpdate, session: SessionDependency
+) -> TicketPublic:
+    ticket = db_update_ticket(session, ticket_id, ticket_update)
+
+    if ticket is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found")
+
+    return ticket
