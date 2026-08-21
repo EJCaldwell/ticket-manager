@@ -25,6 +25,7 @@ export default function App() {
       const loadedTickets = await ticketApi.list({
         ...(statusFilter === "" ? {} : { status: statusFilter }),
         // STUDENT TASK: Include priorityFilter when it is not empty.
+        ...(priorityFilter == "" ? {} : { priority: priorityFilter }),
       });
       setTickets(loadedTickets);
     } catch (error: unknown) {
@@ -34,7 +35,7 @@ export default function App() {
     } finally {
       setIsLoading(false);
     }
-  }, [statusFilter]);
+  }, [statusFilter, priorityFilter]);
 
   useEffect(() => {
     void loadTickets();

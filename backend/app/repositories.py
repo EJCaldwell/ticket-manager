@@ -21,7 +21,8 @@ def list_tickets(
         statement = statement.where(Ticket.status == status)
 
     # STUDENT TASK: Apply the priority filter when priority is not None.
-    _ = priority
+    if priority is not None:
+        statement = statement.where(Ticket.priority == priority)
 
     return list(session.exec(statement).all())
 
